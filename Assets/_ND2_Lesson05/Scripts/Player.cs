@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -25,13 +26,19 @@ public class Player : MonoBehaviour
     [SerializeField] private Transform _shotPoint;          // 弾丸の出現位置
     [SerializeField] private float _shotPower;              // 弾丸の射出力
 
+    [Header("* * * エフェクト設定 * * *")]
+    [SerializeField] private GameObject _shotFlashPrefab;   // 射撃エフェクトのプレハブ
+
+    [Header("* * * 音源設定 * * *")]
+    [SerializeField] private AudioClip _shotSound;          // 射撃音源
+
     private Vector3 _moveVector = new Vector3(0, 0, 0);     // 移動ベクトル
-
-
+    private PostProcessManager _postProcessManager;
 
     void Start()
     {
-        
+        _postProcessManager = 
+            GameObject.FindAnyObjectByType<PostProcessManager>();
     }
 
 
@@ -109,6 +116,52 @@ public class Player : MonoBehaviour
 
             // 数秒で消える
             Destroy(bullet, 5.0f);
+
+            // ビネットエフェクトを動かす
+            StartCoroutine(VignetteEffect());
+
+            // 射撃エフェクトの複製
+            GameObject shotFlash = Instantiate(
+                _shotFlashPrefab,
+                _shotPoint.position,
+                _shotPoint.rotation
+            );
+
+            // エフェクトの破棄
+            Destroy(shotFlash.gameObject, 0.5f);
+
+            // 射撃音の再生
+            if (_shotSound != null)
+            {
+                AudioSource.PlayClipAtPoint(_shotSound, _shotPoint.position);
+            }
         }
     }
+
+
+    public IEnumerator VignetteEffect()
+    {
+        if (_postProcessManager == null)
+        {
+            Debug.LogError($"_postProcessManager を設定してください。");
+            yield return null;     // エラー文を出して終了。
+        }
+
+        // ビネットを強くする
+        for (float str = 0; str <= 0.5f; str += Time.deltaTime)
+        {
+            _postProcessManager.SetVignetteIntensity(str);
+        }
+
+        // 待ち時間
+        yield return new WaitForSeconds(0.2f);
+
+        // ビネットを弱くする
+        for (float str = 0.5f; 0 <= str; str -= Time.deltaTime)
+        {
+            _postProcessManager.SetVignetteIntensity(str);
+        }
+    }
+
+
 }
