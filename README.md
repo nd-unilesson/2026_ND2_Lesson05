@@ -1,4 +1,13 @@
 # ND2_Lesson05 『トップビューシューティングサンプル』
+## 2026-12-19
+- ポストプロセスエフェクト
+- パーティクルエフェクト
+- サウンドエフェクト
+
+## 2026-12-05
+### 速度の速い弾丸を衝突させる
+- Physics.Raycast
+
 ## 2026-11-21 Update.
 ### プレイヤーの実装
 - [Player.cs](https://github.com/nd-unilesson/2026_ND2_Lesson05/blob/main/Assets/_ND2_Lesson05/Scripts/Player.cs)
