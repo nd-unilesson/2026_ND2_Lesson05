@@ -879,6 +879,7 @@ MonoBehaviour:
   _shotPoint: {fileID: 1210506758}
   _shotPower: 1000
   _shotFlashPrefab: {fileID: 8628072092458788021, guid: 6d89e4211b9963c41a9907501129a436, type: 3}
+  _shotSound: {fileID: 8300000, guid: b847c2e2d3581ae4ab7599e3aea9a988, type: 3}
 --- !u!1 &1993242398
 GameObject:
   m_ObjectHideFlags: 0
